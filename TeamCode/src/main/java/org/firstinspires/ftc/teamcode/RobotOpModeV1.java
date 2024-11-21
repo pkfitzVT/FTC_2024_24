@@ -35,53 +35,22 @@ public class RobotOpModeV1 extends LinearOpMode {
         while (opModeIsActive()) {
 
             if (gamepad1.dpad_up) {
-                driveForward(drivePower);
+                robot.driveForward(drivePower);
             } else if (gamepad1.dpad_down){
-                driveBackward(drivePower);
+                robot.driveBackward(drivePower);
             } else if (gamepad1.dpad_left) {
-                strafeLeft(drivePower);
-            } else if (gamepad1.dpad_right){
-                strafeRight(drivePower);
+                robot.strafeLeft(drivePower);
+            } else if (gamepad1.dpad_right) {
+                robot.strafeRight(drivePower);
+            } else if (gamepad1.right_bumper){
+                robot.rotateRight(drivePower);
+            } else if (gamepad1.left_bumper){
+                robot.rotateLeft(drivePower);
             }  else{
-               allStop();
+                robot.allStop();
             }
 
         }
-    }
-    public void driveForward (double drivePower) {
-        robot.leftFrontDrive.setPower(drivePower);
-        robot.rightFrontDrive.setPower(drivePower);
-        robot.leftBackDrive.setPower(drivePower);
-        robot.rightBackDrive.setPower(drivePower);
-    }
-
-    public void driveBackward (double drivePower) {
-        robot.leftFrontDrive.setPower(-drivePower);
-        robot.rightFrontDrive.setPower(-drivePower);
-        robot.leftBackDrive.setPower(-drivePower);
-        robot.rightBackDrive.setPower(-drivePower);
-    }
-
-
-    public void strafeRight (double drivePower) {
-        robot.leftFrontDrive.setPower(drivePower);
-        robot.rightFrontDrive.setPower(-drivePower);
-        robot.leftBackDrive.setPower(-drivePower);
-        robot.rightBackDrive.setPower(drivePower);
-    }
-
-    public void strafeLeft (double drivePower) {
-        robot.leftFrontDrive.setPower(-drivePower);
-        robot.rightFrontDrive.setPower(drivePower);
-        robot.leftBackDrive.setPower(drivePower);
-        robot.rightBackDrive.setPower(-drivePower);
-    }
-
-    public void allStop() {
-        robot.leftFrontDrive.setPower(0);
-        robot.rightFrontDrive.setPower(0);
-        robot.leftBackDrive.setPower(0);
-        robot.rightBackDrive.setPower(0);
     }
 
 }

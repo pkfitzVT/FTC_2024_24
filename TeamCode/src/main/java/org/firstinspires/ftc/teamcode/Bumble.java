@@ -34,4 +34,54 @@ public class Bumble {
         rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
         rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
   }
+    public void driveForward (double drivePower) {
+        leftFrontDrive.setPower(drivePower);
+        rightFrontDrive.setPower(drivePower);
+        leftBackDrive.setPower(drivePower);
+        rightBackDrive.setPower(drivePower);
+    }
+
+    public void driveBackward (double drivePower) {
+        leftFrontDrive.setPower(-drivePower);
+        rightFrontDrive.setPower(-drivePower);
+        leftBackDrive.setPower(-drivePower);
+        rightBackDrive.setPower(-drivePower);
+    }
+
+
+    public void strafeRight (double drivePower) {
+        leftFrontDrive.setPower(drivePower);
+        rightFrontDrive.setPower(-drivePower);
+        leftBackDrive.setPower(-drivePower);
+        rightBackDrive.setPower(drivePower);
+    }
+
+    public void strafeLeft (double drivePower) {
+        leftFrontDrive.setPower(-drivePower);
+        rightFrontDrive.setPower(drivePower);
+        leftBackDrive.setPower(drivePower);
+        rightBackDrive.setPower(-drivePower);
+    }
+
+    public void rotateRight (double drivePower) {
+        leftFrontDrive.setPower(drivePower);
+        rightFrontDrive.setPower(-drivePower);
+        leftBackDrive.setPower(drivePower);
+        rightBackDrive.setPower(-drivePower);
+    }
+
+    public void rotateLeft (double drivePower) {
+        leftFrontDrive.setPower(-drivePower);
+        rightFrontDrive.setPower(drivePower);
+        leftBackDrive.setPower(-drivePower);
+        rightBackDrive.setPower(drivePower);
+    }
+    public void allStop() {
+        leftFrontDrive.setPower(0);
+        rightFrontDrive.setPower(0);
+        leftBackDrive.setPower(0);
+        rightBackDrive.setPower(0);
+    }
+
+
 }
