@@ -4,6 +4,8 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+
 /*
 This class was created to help simplify the code for the robot.
 All of the hardware mapping is done in this class.
@@ -11,10 +13,10 @@ All of the hardware mapping is done in this class.
 
 
 public class Bumble {
-    public DcMotor leftFrontDrive = null;
-    public DcMotor leftBackDrive = null;
-    public DcMotor rightFrontDrive = null;
-    public DcMotor rightBackDrive = null;
+    private DcMotor leftFrontDrive = null;
+    private DcMotor leftBackDrive = null;
+    private DcMotor rightFrontDrive = null;
+    private DcMotor rightBackDrive = null;
 
     HardwareMap hwMap = null;
    // Constructor
@@ -83,5 +85,57 @@ public class Bumble {
         rightBackDrive.setPower(0);
     }
 
+
+    // Method to display motor encoder values
+    public void displayMotorEncoders(Telemetry telemetry) {
+        telemetry.addData("Left Front Encoder", leftFrontDrive.getCurrentPosition());
+        telemetry.addData("Left Back Encoder", leftBackDrive.getCurrentPosition());
+        telemetry.addData("Right Front Encoder", rightFrontDrive.getCurrentPosition());
+        telemetry.addData("Right Back Encoder", rightBackDrive.getCurrentPosition());
+        telemetry.update();
+    }
+
+
+    public void resetEncoders() {
+        leftFrontDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        leftBackDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        rightFrontDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        rightBackDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+
+        // After resetting, set the motors to RUN_WITHOUT_ENCODER mode
+        leftFrontDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        leftBackDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        rightFrontDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        rightBackDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+    }
+    public void setRunEncoders(){
+        leftFrontDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        leftBackDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        rightFrontDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        rightBackDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+    }
+
+    //autonomous methods
+    public void driveForwardAuto(int target){
+
+        // Calculate the target encoder clicks
+        int targetClicks = (int) (target * 42.1);
+        while(averageMotorEncoders()<targetClicks){
+            driveForward(.2);
+        }
+
+    }
+
+
+
+    public int averageMotorEncoders() {
+        int leftFrontPosition = leftFrontDrive.getCurrentPosition();
+        int leftBackPosition = leftBackDrive.getCurrentPosition();
+        int rightFrontPosition = rightFrontDrive.getCurrentPosition();
+        int rightBackPosition = rightBackDrive.getCurrentPosition();
+        int averagePosition = (leftFrontPosition + leftBackPosition + rightFrontPosition + rightBackPosition) / 4;
+        return averagePosition;
+    }
 
 }

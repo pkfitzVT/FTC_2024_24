@@ -3,6 +3,9 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+// Import the Bumble class
+import org.firstinspires.ftc.teamcode.Bumble;
+
 /*
 This class was created to integrate the new hardware class, Bumble,
 with the teleOp methods.
@@ -28,8 +31,12 @@ public class RobotOpModeV1 extends LinearOpMode {
         // Wait for the game to start (driver presses PLAY)
         waitForStart();
 
+        robot.driveForwardAuto(10);
+
 
         double drivePower=.2;
+
+        robot.resetEncoders();
 
         // Run until the end of the match (driver presses STOP)
         while (opModeIsActive()) {
@@ -49,7 +56,7 @@ public class RobotOpModeV1 extends LinearOpMode {
             }  else{
                 robot.allStop();
             }
-
+            robot.displayMotorEncoders(telemetry);
         }
     }
 
