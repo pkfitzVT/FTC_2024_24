@@ -1,0 +1,95 @@
+package org.firstinspires.ftc.teamcode;
+
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+// Import the Bumble class
+import org.firstinspires.ftc.teamcode.Bumble;
+/*
+This class was created to integrate the new hardware class, Bumble,
+with the teleOp methods.
+*/
+
+@TeleOp(name = "TeleOpV12024", group = "Linear Opmode")
+public class TeleOpV12024 extends LinearOpMode {
+    // Declare OpMode members
+
+    private Bumble robot = new Bumble();
+    private Wrist Wrist = new Wrist();
+    private Intake intake = new Intake();
+    private Arm arm = new Arm();
+
+    @Override
+    public void runOpMode() {
+        // Initialize the hardware variables
+        robot.init(hardwareMap);
+        Wrist.init(hardwareMap);
+        intake.init(hardwareMap);
+        arm.init(hardwareMap);
+
+
+        // Send telemetry message to signify robot waiting;
+        telemetry.addData("Status", "Initialized");
+        telemetry.update();
+
+        // Wait for the game to start (driver presses PLAY)
+        waitForStart();
+
+        //robot.driveForwardAuto(10);
+
+
+        double drivePower = .2;
+
+        robot.resetEncoders();
+
+        // Run until the end of the match (driver presses STOP)
+        while (opModeIsActive()) {
+            //Drive Controls
+            if (gamepad1.dpad_up) {
+                robot.driveForward(drivePower);
+            } else if (gamepad1.dpad_down) {
+                robot.driveBackward(drivePower);
+            } else if (gamepad1.dpad_left) {
+                robot.strafeLeft(drivePower);
+            } else if (gamepad1.dpad_right) {
+                robot.strafeRight(drivePower);
+            } else if (gamepad1.right_bumper) {
+                robot.rotateRight(drivePower);
+            } else if (gamepad1.left_bumper) {
+                robot.rotateLeft(drivePower);
+            } else {
+                robot.allStop();
+            }
+            robot.displayMotorEncoders(telemetry);
+
+            //Arm Controls
+            if (gamepad2.dpad_up) {
+                arm.armClearBarrier();
+                Wrist.foldOut();
+            }
+            if (gamepad2.dpad_right) {
+                arm.armCollect();
+                Wrist.foldOut();
+            }
+            if (gamepad2.dpad_down) {
+                arm.armScoreSampleInLow();
+            }
+            if (gamepad2.dpad_left) {
+                arm.armAttachHangingHook();
+            }
+            //intake methods
+            if (gamepad2.a) {
+                intake.Collect();
+
+            }
+            else if (gamepad2.b) {
+                intake.Deposit();
+
+            }
+            else{
+                intake.intakeOff();
+            }
+        }
+    }
+}
+

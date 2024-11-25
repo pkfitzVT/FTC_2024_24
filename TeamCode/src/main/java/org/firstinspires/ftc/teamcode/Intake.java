@@ -17,6 +17,7 @@ public class Intake {
     public void init(HardwareMap ahwMap) {
         hwMap = ahwMap;
         intake = hwMap.get(CRServo.class, "intake");
+            intake.setPower(0.0);
     }
 
     public void Collect(){

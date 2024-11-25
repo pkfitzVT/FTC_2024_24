@@ -12,6 +12,7 @@ public class Wrist {
     /* Variables to store the positions that the wrist should be set to when folding in, or folding out. */
     final double WRIST_FOLDED_IN   = 0.5;
     final double WRIST_FOLDED_OUT  = 0.833;
+    private double currentPosition;
     HardwareMap hwMap = null;
     // Constructor
     public Wrist() {
@@ -20,13 +21,24 @@ public class Wrist {
     public void init(HardwareMap ahwMap) {
         hwMap = ahwMap;
         wrist  = hwMap.get(Servo.class, "wrist");
-        wrist.setPosition(WRIST_FOLDED_IN);
+        currentPosition = WRIST_FOLDED_IN; // Initialize to folded in position
+        wrist.setPosition(currentPosition);
+
     }
 
-    public void foldOut(){
-        wrist.setPosition(WRIST_FOLDED_OUT);
+    public void foldOut() {
+        currentPosition = WRIST_FOLDED_OUT; // Update current position
+        wrist.setPosition(currentPosition);
     }
-    public void foldIn(){
-        wrist.setPosition(WRIST_FOLDED_IN);
+    public void foldIn() {
+        currentPosition = WRIST_FOLDED_IN; // Update current position
+        wrist.setPosition(currentPosition);
+    }
+    public void holdPosition() {
+        wrist.setPosition(currentPosition);// Continuously hold current position
+    }
+    // Getter method to access currentPosition
+    public double getCurrentPosition() {
+        return currentPosition;
     }
 }
