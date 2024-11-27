@@ -10,7 +10,7 @@ This class was created to integrate the new hardware class, Bumble,
 with the teleOp methods.
 */
 
-@TeleOp(name = "TeleOpV12024", group = "Linear Opmode")
+@TeleOp(name = "TeleOp_2024_v2", group = "Linear Opmode")
 public class TeleOpV12024 extends LinearOpMode {
     // Declare OpMode members
 
@@ -38,7 +38,7 @@ public class TeleOpV12024 extends LinearOpMode {
         //robot.driveForwardAuto(10);
 
 
-        double drivePower = .2;
+        double drivePower = .3;
 
         robot.resetEncoders();
 
@@ -65,11 +65,9 @@ public class TeleOpV12024 extends LinearOpMode {
             //Arm Controls
             if (gamepad2.dpad_up) {
                 arm.armClearBarrier();
-                Wrist.foldOut();
             }
             if (gamepad2.dpad_right) {
                 arm.armCollect();
-                Wrist.foldOut();
             }
             if (gamepad2.dpad_down) {
                 arm.armScoreSampleInLow();
@@ -78,13 +76,18 @@ public class TeleOpV12024 extends LinearOpMode {
                 arm.armAttachHangingHook();
             }
             //intake methods
-            if (gamepad2.a) {
+            if (gamepad2.x) {
                 intake.Collect();
 
             }
             else if (gamepad2.b) {
                 intake.Deposit();
-
+            }
+            else if (gamepad2.a){
+                Wrist.foldIn();
+            }
+            else if (gamepad2.y){
+                Wrist.foldOut();
             }
             else{
                 intake.intakeOff();

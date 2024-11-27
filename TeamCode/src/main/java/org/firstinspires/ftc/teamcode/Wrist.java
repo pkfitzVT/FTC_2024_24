@@ -21,8 +21,8 @@ public class Wrist {
     public void init(HardwareMap ahwMap) {
         hwMap = ahwMap;
         wrist  = hwMap.get(Servo.class, "wrist");
-        currentPosition = WRIST_FOLDED_IN; // Initialize to folded in position
-        wrist.setPosition(currentPosition);
+        //currentPosition = WRIST_FOLDED_IN; // Initialize to folded in position
+        //wrist.setPosition(currentPosition);
 
     }
 
