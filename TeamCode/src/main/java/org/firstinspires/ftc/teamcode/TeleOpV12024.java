@@ -75,6 +75,11 @@ public class TeleOpV12024 extends LinearOpMode {
             if (gamepad2.dpad_left) {
                 arm.armAttachHangingHook();
             }
+            if (Math.abs(gamepad2.left_stick_y)>.20){
+               arm.manArm(gamepad2.left_stick_y);
+            }
+
+
             //intake methods
             if (gamepad2.x) {
                 intake.Collect();
@@ -88,6 +93,9 @@ public class TeleOpV12024 extends LinearOpMode {
             }
             else if (gamepad2.y){
                 Wrist.foldOut();
+            }
+            else if (gamepad2.right_bumper){
+                Wrist.foldRight();
             }
             else{
                 intake.intakeOff();

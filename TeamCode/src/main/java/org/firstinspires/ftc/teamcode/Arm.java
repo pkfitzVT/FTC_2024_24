@@ -24,6 +24,7 @@ public class Arm {
     final double ARM_SCORE_SAMPLE_IN_LOW   = 160 * ARM_TICKS_PER_DEGREE;
     final double ARM_ATTACH_HANGING_HOOK   = 120 * ARM_TICKS_PER_DEGREE;
     final double ARM_WINCH_ROBOT           = 15  * ARM_TICKS_PER_DEGREE;
+      private static final double INCREMENT = 10; // Amount to move per joystick input
     HardwareMap hwMap = null;
     final double FUDGE_FACTOR = 15 * ARM_TICKS_PER_DEGREE;
 
@@ -74,10 +75,16 @@ public class Arm {
         armMotor.setTargetPosition(Target);
         ((DcMotorEx) armMotor).setVelocity(2100);
         armMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-
     }
-
-
-
-
+    public void manArm(double joystickValue) {
+        if (joystickValue > 0) { // Move arm forward
+            armPosition += (int)(INCREMENT);
+        } else if (joystickValue < 0) {
+            // Move arm backward
+            armPosition -= (int) (INCREMENT);
+        }
+        //clamp
+        armPosition = (int)(Math.max(0, Math.min(ARM_COLLECT, armPosition)));
+        armRun(armPosition);
+    }
 }
