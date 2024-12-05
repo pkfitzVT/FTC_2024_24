@@ -38,7 +38,7 @@ public class TeleOpV12024 extends LinearOpMode {
         //robot.driveForwardAuto(10);
 
 
-        double drivePower = .3;
+        double drivePower = -.3;
 
         robot.resetEncoders();
 
@@ -54,10 +54,20 @@ public class TeleOpV12024 extends LinearOpMode {
             } else if (gamepad1.dpad_right) {
                 robot.strafeRight(drivePower);
             } else if (gamepad1.right_bumper) {
-                robot.rotateRight(drivePower);
+                if(drivePower<0){
+                    robot.rotateLeft(drivePower);
+                }
+                else {
+                    robot.rotateRight(drivePower);
+                }
             } else if (gamepad1.left_bumper) {
-                robot.rotateLeft(drivePower);
-            } else {
+                if(drivePower<0){
+                    robot.rotateRight(drivePower);
+                }
+                else {
+                    robot.rotateLeft(drivePower);
+                }
+                } else {
                 robot.allStop();
             }
             robot.displayMotorEncoders(telemetry);
