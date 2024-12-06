@@ -45,6 +45,12 @@ public class TeleOpV12024 extends LinearOpMode {
         // Run until the end of the match (driver presses STOP)
         while (opModeIsActive()) {
             //Drive Controls
+            if (gamepad1.right_trigger>0){
+                drivePower = -0.5;
+            }
+            else {
+                drivePower = -.3;
+            }
             if (gamepad1.dpad_up) {
                 robot.driveForward(drivePower);
             } else if (gamepad1.dpad_down) {
