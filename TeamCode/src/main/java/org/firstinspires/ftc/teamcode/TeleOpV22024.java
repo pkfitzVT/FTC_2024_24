@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotor;
 
 // Import the Bumble class
 import org.firstinspires.ftc.teamcode.Bumble;
@@ -45,7 +46,10 @@ public class TeleOpV22024 extends LinearOpMode {
         // Run until the end of the match (driver presses STOP)
         while (opModeIsActive()) {
             //Drive Controls
-            if (gamepad1.right_trigger>0){
+            if (gamepad1.left_trigger>0){
+                drivePower = -0.2;
+            }
+            else if (gamepad1.right_trigger>0){
                 drivePower = -0.5;
             }
             else {
@@ -80,6 +84,8 @@ public class TeleOpV22024 extends LinearOpMode {
 
 
             //Arm Controls
+            //this caused logic problem and was replaced
+
             if (gamepad2.dpad_up) {
                 arm.armClearBarrier();
             }
@@ -95,6 +101,7 @@ public class TeleOpV22024 extends LinearOpMode {
             if (Math.abs(gamepad2.left_stick_y)>.20){
                 arm.manArm(gamepad2.left_stick_y);
             }
+
 
 
             //intake methods
