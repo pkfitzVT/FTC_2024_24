@@ -15,7 +15,7 @@ with the teleOp methods.
 public class TeleOpV22024 extends LinearOpMode {
     // Declare OpMode members
 
-    private Bumble robot = new Bumble();
+    private Bumble robot = new Bumble(telemetry);
     private Wrist Wrist = new Wrist();
     private Intake intake = new Intake();
     private Arm arm = new Arm();
@@ -36,7 +36,11 @@ public class TeleOpV22024 extends LinearOpMode {
         // Wait for the game to start (driver presses PLAY)
         waitForStart();
 
-        //robot.driveForwardAuto(10);
+        //Autonomous Commands Go Here
+        //robot.driveForwardAuto(20);
+        //robot.driveBackwardAuto(5);
+        //robot.strafeRightAuto(20);
+        robot.strafeLeftAuto(48);
 
 
         double drivePower = -.3;

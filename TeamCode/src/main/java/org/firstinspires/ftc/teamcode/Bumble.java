@@ -18,6 +18,14 @@ public class Bumble {
     private DcMotor rightFrontDrive = null;
     private DcMotor rightBackDrive = null;
 
+    // Telemetry object
+    private Telemetry telemetry;
+
+    // Constructor to initialize telemetry
+    public Bumble(Telemetry telemetry) {
+        this.telemetry = telemetry;
+    }
+
     HardwareMap hwMap = null;
    // Constructor
     public Bumble() {
@@ -117,8 +125,177 @@ public class Bumble {
     }
 
     //autonomous methods
-    public void driveForwardAuto(int target){
+    public void driveForwardAuto(int target) {
+        resetEncoders();
 
+        // Calculate the target encoder clicks
+        int targetClicks = (int) (target * 42.1);
+
+        // Initialize power
+        double basePower = 0.2;
+
+        while (absAverageMotorEncoders() < targetClicks) {
+            // Calculate the difference in encoder values
+            int leftSidePosition = (leftFrontDrive.getCurrentPosition() + leftBackDrive.getCurrentPosition()) / 2;
+            int rightSidePosition = (rightFrontDrive.getCurrentPosition() + rightBackDrive.getCurrentPosition()) / 2;
+            int error = leftSidePosition - rightSidePosition;
+
+            // Correction factor
+            double correction = error * 0.001; // Tuning parameter (adjust for sensitivity)
+
+            // Adjust motor powers
+            double leftPower = basePower - correction;
+            double rightPower = basePower + correction;
+
+            // Apply adjusted powers
+            leftFrontDrive.setPower(leftPower);
+            leftBackDrive.setPower(leftPower);
+            rightFrontDrive.setPower(rightPower);
+            rightBackDrive.setPower(rightPower);
+
+            //
+            // Add telemetry updates
+            telemetry.addData("Target Clicks", targetClicks);
+            telemetry.addData("Average Encoder", averageMotorEncoders());
+            telemetry.addData("Left Side Encoder", leftSidePosition);
+            telemetry.addData("Right Side Encoder", rightSidePosition);
+            telemetry.addData("Error", error);
+            telemetry.update();
+        }
+        allStop();
+    }
+    public void driveBackwardAuto(int target) {
+        // Calculate the target encoder clicks
+        resetEncoders();
+        int targetClicks = (int) (target * 42.1);
+
+        while (Math.abs(averageMotorEncoders()) < targetClicks) {
+            // Calculate encoder positions for left and right sides
+            int leftSidePosition = (leftFrontDrive.getCurrentPosition() + leftBackDrive.getCurrentPosition()) / 2;
+            int rightSidePosition = (rightFrontDrive.getCurrentPosition() + rightBackDrive.getCurrentPosition()) / 2;
+            int error = leftSidePosition - rightSidePosition;
+
+            // Correction factor (tuning parameter may require adjustment)
+            double correction = error * 0.001;
+
+            // Adjust motor powers for backward motion
+            double leftPower = -0.2 - correction; // Negative power for backward
+            double rightPower = -0.2 + correction;
+
+            // Apply adjusted powers
+            leftFrontDrive.setPower(leftPower);
+            leftBackDrive.setPower(leftPower);
+            rightFrontDrive.setPower(rightPower);
+            rightBackDrive.setPower(rightPower);
+
+            // Add telemetry for monitoring
+            if (telemetry != null) {
+                telemetry.addData("Target Clicks", targetClicks);
+                telemetry.addData("Average Encoder", Math.abs(averageMotorEncoders()));
+                telemetry.addData("Left Encoder", leftSidePosition);
+                telemetry.addData("Right Encoder", rightSidePosition);
+                telemetry.addData("Error", error);
+                telemetry.update();
+            }
+        }
+
+        // Stop the robot
+       allStop();
+    }
+    public void strafeRightAuto(int target) {
+
+        //reset encoders
+        resetEncoders();
+        // Calculate the target encoder clicks
+        //int targetClicks = (int) (target * 42.1);
+        int targetClicks = target;
+
+        while (Math.abs(averageMotorEncoders()) < targetClicks) {
+            // Calculate encoder positions for left and right sides
+            int leftSidePosition = (leftFrontDrive.getCurrentPosition() + leftBackDrive.getCurrentPosition()) / 2;
+            int rightSidePosition = (rightFrontDrive.getCurrentPosition() + rightBackDrive.getCurrentPosition()) / 2;
+            int error = leftSidePosition - rightSidePosition;
+
+            // Correction factor (adjust as needed for strafing)
+            double correction = error * 0.001;
+
+            // Adjust motor powers for strafing right
+            // Mecanum wheel pattern for strafing
+            double leftFrontPower = 0.2 - correction;
+            double leftBackPower = -0.2 - correction;
+            double rightFrontPower = -0.2 + correction;
+            double rightBackPower = 0.2 + correction;
+
+            // Apply motor powers
+            leftFrontDrive.setPower(leftFrontPower);
+            leftBackDrive.setPower(leftBackPower);
+            rightFrontDrive.setPower(rightFrontPower);
+            rightBackDrive.setPower(rightBackPower);
+
+            // Add telemetry for monitoring
+            if (telemetry != null) {
+                telemetry.addData("Target Clicks", targetClicks);
+                telemetry.addData("Average Encoder", Math.abs(averageMotorEncoders()));
+                telemetry.addData("Left Encoder", leftSidePosition);
+                telemetry.addData("Right Encoder", rightSidePosition);
+                telemetry.addData("Error", error);
+                telemetry.update();
+            }
+        }
+
+        // Stop the robot
+        allStop();
+    }
+
+    public void strafeLeftAuto(int target) {
+        //reset encoders
+        resetEncoders();
+
+        // Calculate the target encoder clicks
+        int targetClicks = (int) (target*(300/6.5));
+
+        // Reset encoders to start from zero
+        resetEncoders();
+
+        while (absAverageMotorEncoders() < targetClicks) {
+            // Calculate encoder positions for left and right sides
+            int leftSidePosition = (leftFrontDrive.getCurrentPosition() + leftBackDrive.getCurrentPosition()) / 2;
+            int rightSidePosition = (rightFrontDrive.getCurrentPosition() + rightBackDrive.getCurrentPosition()) / 2;
+            int error = leftSidePosition - rightSidePosition;
+
+            // Correction factor (adjust as needed for strafing)
+            double correction = error * 0.001;
+
+            // Mecanum wheel power pattern for strafing left
+            double leftFrontPower = -0.2 - correction;
+            double leftBackPower = 0.2 - correction;
+            double rightFrontPower = 0.2 + correction;
+            double rightBackPower = -0.2 + correction;
+
+            // Apply motor powers
+            leftFrontDrive.setPower(leftFrontPower);
+            leftBackDrive.setPower(leftBackPower);
+            rightFrontDrive.setPower(rightFrontPower);
+            rightBackDrive.setPower(rightBackPower);
+
+            // Add telemetry for debugging
+            if (telemetry != null) {
+                telemetry.addData("Target Clicks", targetClicks);
+                telemetry.addData("Average Encoder", absAverageMotorEncoders());
+                telemetry.addData("Left Encoder", leftSidePosition);
+                telemetry.addData("Right Encoder", rightSidePosition);
+                telemetry.addData("Error", error);
+                telemetry.update();
+            }
+        }
+
+        // Stop the robot
+        allStop();
+    }
+
+    /*
+    public void driveForwardAuto(int target){
+        resetEncoders();
         // Calculate the target encoder clicks
         int targetClicks = (int) (target * 42.1);
         while(averageMotorEncoders()<targetClicks){
@@ -126,7 +303,18 @@ public class Bumble {
         }
 
     }
+    public void driveBackwardAuto(int target) {
 
+       resetEncoders();
+        // Calculate the target encoder clicks
+        int targetClicks = (int) (target * 42.1);
+
+        // While loop to move backward until the target is reached
+        while (Math.abs(averageMotorEncoders()) < targetClicks) {
+            driveBackward(0.2); // Negative power for backward motion
+        }
+    }
+    */
 
 
     public int averageMotorEncoders() {
@@ -134,6 +322,15 @@ public class Bumble {
         int leftBackPosition = leftBackDrive.getCurrentPosition();
         int rightFrontPosition = rightFrontDrive.getCurrentPosition();
         int rightBackPosition = rightBackDrive.getCurrentPosition();
+        int averagePosition = (leftFrontPosition + leftBackPosition + rightFrontPosition + rightBackPosition) / 4;
+        return averagePosition;
+    }
+
+    public int absAverageMotorEncoders() {
+        int leftFrontPosition = Math.abs(leftFrontDrive.getCurrentPosition());
+        int leftBackPosition = Math.abs(leftBackDrive.getCurrentPosition());
+        int rightFrontPosition = Math.abs(rightFrontDrive.getCurrentPosition());
+        int rightBackPosition = Math.abs(rightBackDrive.getCurrentPosition());
         int averagePosition = (leftFrontPosition + leftBackPosition + rightFrontPosition + rightBackPosition) / 4;
         return averagePosition;
     }
