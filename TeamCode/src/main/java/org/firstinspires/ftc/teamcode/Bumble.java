@@ -44,6 +44,16 @@ public class Bumble {
         rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
         rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
   }
+    public void init(HardwareMap ahwMap, Telemetry telemetry) {
+        this.telemetry = telemetry;
+        init(ahwMap);
+    }
+    public void setRunWithoutEncoders() {
+        leftFrontDrive .setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        leftBackDrive  .setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        rightFrontDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        rightBackDrive .setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+    }
     public void driveForward (double drivePower) {
         leftFrontDrive.setPower(drivePower);
         rightFrontDrive.setPower(drivePower);

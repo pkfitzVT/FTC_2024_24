@@ -41,13 +41,15 @@ public class TeleOpV22024 extends LinearOpMode {
         //robot.driveForwardAuto(20);
 
 
-        robot.driveForwardAuto(48);
+        //robot.driveForwardAuto(48);
 
 
 
         double drivePower = -.3;
 
-        robot.resetEncoders();
+
+        robot.resetEncoders();      // clears any old STOP_AND_RESET
+        robot.setRunWithoutEncoders();
 
         // Run until the end of the match (driver presses STOP)
         while (opModeIsActive()) {
