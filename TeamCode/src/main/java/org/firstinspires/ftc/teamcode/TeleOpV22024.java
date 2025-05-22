@@ -37,10 +37,12 @@ public class TeleOpV22024 extends LinearOpMode {
         waitForStart();
 
         //Autonomous Commands Go Here
+
         //robot.driveForwardAuto(20);
-        //robot.driveBackwardAuto(5);
-        //robot.strafeRightAuto(20);
-        robot.strafeLeftAuto(48);
+
+
+        robot.driveForwardAuto(48);
+
 
 
         double drivePower = -.3;

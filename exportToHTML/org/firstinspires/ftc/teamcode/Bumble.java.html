@@ -1,0 +1,360 @@
+<html>
+<head>
+<title>Bumble.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+.s4 { color: #6aab73;}
+.s5 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Bumble.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">org</span><span class="s2">.</span><span class="s1">firstinspires</span><span class="s2">.</span><span class="s1">ftc</span><span class="s2">.</span><span class="s1">teamcode</span><span class="s2">;</span>
+
+
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">qualcomm</span><span class="s2">.</span><span class="s1">robotcore</span><span class="s2">.</span><span class="s1">hardware</span><span class="s2">.</span><span class="s1">DcMotor</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">qualcomm</span><span class="s2">.</span><span class="s1">robotcore</span><span class="s2">.</span><span class="s1">hardware</span><span class="s2">.</span><span class="s1">HardwareMap</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">firstinspires</span><span class="s2">.</span><span class="s1">ftc</span><span class="s2">.</span><span class="s1">robotcore</span><span class="s2">.</span><span class="s1">external</span><span class="s2">.</span><span class="s1">Telemetry</span><span class="s2">;</span>
+
+<span class="s3">/* 
+This class was created to help simplify the code for the robot. 
+All of the hardware mapping is done in this class. 
+ */</span>
+
+
+<span class="s0">public class </span><span class="s1">Bumble </span><span class="s2">{</span>
+    <span class="s0">private </span><span class="s1">DcMotor leftFrontDrive </span><span class="s2">= </span><span class="s0">null</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">DcMotor leftBackDrive </span><span class="s2">= </span><span class="s0">null</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">DcMotor rightFrontDrive </span><span class="s2">= </span><span class="s0">null</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">DcMotor rightBackDrive </span><span class="s2">= </span><span class="s0">null</span><span class="s2">;</span>
+
+    <span class="s3">// Telemetry object</span>
+    <span class="s0">private </span><span class="s1">Telemetry telemetry</span><span class="s2">;</span>
+
+    <span class="s3">// Constructor to initialize telemetry</span>
+    <span class="s0">public </span><span class="s1">Bumble</span><span class="s2">(</span><span class="s1">Telemetry telemetry</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">telemetry </span><span class="s2">= </span><span class="s1">telemetry</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s1">HardwareMap hwMap </span><span class="s2">= </span><span class="s0">null</span><span class="s2">;</span>
+   <span class="s3">// Constructor</span>
+    <span class="s0">public </span><span class="s1">Bumble</span><span class="s2">() {</span>
+    <span class="s2">}</span>
+    <span class="s3">// Initialize standard Hardware interfaces</span>
+    <span class="s0">public void </span><span class="s1">init</span><span class="s2">(</span><span class="s1">HardwareMap ahwMap</span><span class="s2">) {</span>
+        <span class="s1">hwMap </span><span class="s2">= </span><span class="s1">ahwMap</span><span class="s2">;</span>
+
+        <span class="s1">leftFrontDrive </span><span class="s2">= </span><span class="s1">hwMap</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s1">DcMotor</span><span class="s2">.</span><span class="s0">class</span><span class="s2">, </span><span class="s4">&quot;left_front_drive&quot;</span><span class="s2">);</span>
+        <span class="s1">leftBackDrive </span><span class="s2">= </span><span class="s1">hwMap</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s1">DcMotor</span><span class="s2">.</span><span class="s0">class</span><span class="s2">, </span><span class="s4">&quot;left_back_drive&quot;</span><span class="s2">);</span>
+        <span class="s1">rightFrontDrive </span><span class="s2">= </span><span class="s1">hwMap</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s1">DcMotor</span><span class="s2">.</span><span class="s0">class</span><span class="s2">, </span><span class="s4">&quot;right_front_drive&quot;</span><span class="s2">);</span>
+        <span class="s1">rightBackDrive </span><span class="s2">= </span><span class="s1">hwMap</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s1">DcMotor</span><span class="s2">.</span><span class="s0">class</span><span class="s2">, </span><span class="s4">&quot;right_back_drive&quot;</span><span class="s2">);</span>
+
+        <span class="s1">leftFrontDrive</span><span class="s2">.</span><span class="s1">setDirection</span><span class="s2">(</span><span class="s1">DcMotor</span><span class="s2">.</span><span class="s1">Direction</span><span class="s2">.</span><span class="s1">REVERSE</span><span class="s2">);</span>
+        <span class="s1">leftBackDrive</span><span class="s2">.</span><span class="s1">setDirection</span><span class="s2">(</span><span class="s1">DcMotor</span><span class="s2">.</span><span class="s1">Direction</span><span class="s2">.</span><span class="s1">REVERSE</span><span class="s2">);</span>
+        <span class="s1">rightFrontDrive</span><span class="s2">.</span><span class="s1">setDirection</span><span class="s2">(</span><span class="s1">DcMotor</span><span class="s2">.</span><span class="s1">Direction</span><span class="s2">.</span><span class="s1">FORWARD</span><span class="s2">);</span>
+        <span class="s1">rightBackDrive</span><span class="s2">.</span><span class="s1">setDirection</span><span class="s2">(</span><span class="s1">DcMotor</span><span class="s2">.</span><span class="s1">Direction</span><span class="s2">.</span><span class="s1">FORWARD</span><span class="s2">);</span>
+  <span class="s2">}</span>
+    <span class="s0">public void </span><span class="s1">driveForward </span><span class="s2">(</span><span class="s0">double </span><span class="s1">drivePower</span><span class="s2">) {</span>
+        <span class="s1">leftFrontDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">drivePower</span><span class="s2">);</span>
+        <span class="s1">rightFrontDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">drivePower</span><span class="s2">);</span>
+        <span class="s1">leftBackDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">drivePower</span><span class="s2">);</span>
+        <span class="s1">rightBackDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">drivePower</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">driveBackward </span><span class="s2">(</span><span class="s0">double </span><span class="s1">drivePower</span><span class="s2">) {</span>
+        <span class="s1">leftFrontDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(-</span><span class="s1">drivePower</span><span class="s2">);</span>
+        <span class="s1">rightFrontDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(-</span><span class="s1">drivePower</span><span class="s2">);</span>
+        <span class="s1">leftBackDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(-</span><span class="s1">drivePower</span><span class="s2">);</span>
+        <span class="s1">rightBackDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(-</span><span class="s1">drivePower</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+
+    <span class="s0">public void </span><span class="s1">strafeRight </span><span class="s2">(</span><span class="s0">double </span><span class="s1">drivePower</span><span class="s2">) {</span>
+        <span class="s1">leftFrontDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">drivePower</span><span class="s2">);</span>
+        <span class="s1">rightFrontDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(-</span><span class="s1">drivePower</span><span class="s2">);</span>
+        <span class="s1">leftBackDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(-</span><span class="s1">drivePower</span><span class="s2">);</span>
+        <span class="s1">rightBackDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">drivePower</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">strafeLeft </span><span class="s2">(</span><span class="s0">double </span><span class="s1">drivePower</span><span class="s2">) {</span>
+        <span class="s1">leftFrontDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(-</span><span class="s1">drivePower</span><span class="s2">);</span>
+        <span class="s1">rightFrontDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">drivePower</span><span class="s2">);</span>
+        <span class="s1">leftBackDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">drivePower</span><span class="s2">);</span>
+        <span class="s1">rightBackDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(-</span><span class="s1">drivePower</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">rotateRight </span><span class="s2">(</span><span class="s0">double </span><span class="s1">drivePower</span><span class="s2">) {</span>
+        <span class="s1">leftFrontDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">drivePower</span><span class="s2">);</span>
+        <span class="s1">rightFrontDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(-</span><span class="s1">drivePower</span><span class="s2">);</span>
+        <span class="s1">leftBackDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">drivePower</span><span class="s2">);</span>
+        <span class="s1">rightBackDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(-</span><span class="s1">drivePower</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">rotateLeft </span><span class="s2">(</span><span class="s0">double </span><span class="s1">drivePower</span><span class="s2">) {</span>
+        <span class="s1">leftFrontDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(-</span><span class="s1">drivePower</span><span class="s2">);</span>
+        <span class="s1">rightFrontDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">drivePower</span><span class="s2">);</span>
+        <span class="s1">leftBackDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(-</span><span class="s1">drivePower</span><span class="s2">);</span>
+        <span class="s1">rightBackDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">drivePower</span><span class="s2">);</span>
+    <span class="s2">}</span>
+    <span class="s0">public void </span><span class="s1">allStop</span><span class="s2">() {</span>
+        <span class="s1">leftFrontDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s5">0</span><span class="s2">);</span>
+        <span class="s1">rightFrontDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s5">0</span><span class="s2">);</span>
+        <span class="s1">leftBackDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s5">0</span><span class="s2">);</span>
+        <span class="s1">rightBackDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s5">0</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+
+    <span class="s3">// Method to display motor encoder values</span>
+    <span class="s0">public void </span><span class="s1">displayMotorEncoders</span><span class="s2">(</span><span class="s1">Telemetry telemetry</span><span class="s2">) {</span>
+        <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">addData</span><span class="s2">(</span><span class="s4">&quot;Left Front Encoder&quot;</span><span class="s2">, </span><span class="s1">leftFrontDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">());</span>
+        <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">addData</span><span class="s2">(</span><span class="s4">&quot;Left Back Encoder&quot;</span><span class="s2">, </span><span class="s1">leftBackDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">());</span>
+        <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">addData</span><span class="s2">(</span><span class="s4">&quot;Right Front Encoder&quot;</span><span class="s2">, </span><span class="s1">rightFrontDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">());</span>
+        <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">addData</span><span class="s2">(</span><span class="s4">&quot;Right Back Encoder&quot;</span><span class="s2">, </span><span class="s1">rightBackDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">());</span>
+        <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">update</span><span class="s2">();</span>
+    <span class="s2">}</span>
+
+
+    <span class="s0">public void </span><span class="s1">resetEncoders</span><span class="s2">() {</span>
+        <span class="s1">leftFrontDrive</span><span class="s2">.</span><span class="s1">setMode</span><span class="s2">(</span><span class="s1">DcMotor</span><span class="s2">.</span><span class="s1">RunMode</span><span class="s2">.</span><span class="s1">STOP_AND_RESET_ENCODER</span><span class="s2">);</span>
+        <span class="s1">leftBackDrive</span><span class="s2">.</span><span class="s1">setMode</span><span class="s2">(</span><span class="s1">DcMotor</span><span class="s2">.</span><span class="s1">RunMode</span><span class="s2">.</span><span class="s1">STOP_AND_RESET_ENCODER</span><span class="s2">);</span>
+        <span class="s1">rightFrontDrive</span><span class="s2">.</span><span class="s1">setMode</span><span class="s2">(</span><span class="s1">DcMotor</span><span class="s2">.</span><span class="s1">RunMode</span><span class="s2">.</span><span class="s1">STOP_AND_RESET_ENCODER</span><span class="s2">);</span>
+        <span class="s1">rightBackDrive</span><span class="s2">.</span><span class="s1">setMode</span><span class="s2">(</span><span class="s1">DcMotor</span><span class="s2">.</span><span class="s1">RunMode</span><span class="s2">.</span><span class="s1">STOP_AND_RESET_ENCODER</span><span class="s2">);</span>
+
+        <span class="s3">// After resetting, set the motors to RUN_WITHOUT_ENCODER mode</span>
+        <span class="s1">leftFrontDrive</span><span class="s2">.</span><span class="s1">setMode</span><span class="s2">(</span><span class="s1">DcMotor</span><span class="s2">.</span><span class="s1">RunMode</span><span class="s2">.</span><span class="s1">RUN_WITHOUT_ENCODER</span><span class="s2">);</span>
+        <span class="s1">leftBackDrive</span><span class="s2">.</span><span class="s1">setMode</span><span class="s2">(</span><span class="s1">DcMotor</span><span class="s2">.</span><span class="s1">RunMode</span><span class="s2">.</span><span class="s1">RUN_WITHOUT_ENCODER</span><span class="s2">);</span>
+        <span class="s1">rightFrontDrive</span><span class="s2">.</span><span class="s1">setMode</span><span class="s2">(</span><span class="s1">DcMotor</span><span class="s2">.</span><span class="s1">RunMode</span><span class="s2">.</span><span class="s1">RUN_WITHOUT_ENCODER</span><span class="s2">);</span>
+        <span class="s1">rightBackDrive</span><span class="s2">.</span><span class="s1">setMode</span><span class="s2">(</span><span class="s1">DcMotor</span><span class="s2">.</span><span class="s1">RunMode</span><span class="s2">.</span><span class="s1">RUN_WITHOUT_ENCODER</span><span class="s2">);</span>
+    <span class="s2">}</span>
+    <span class="s0">public void </span><span class="s1">setRunEncoders</span><span class="s2">(){</span>
+        <span class="s1">leftFrontDrive</span><span class="s2">.</span><span class="s1">setMode</span><span class="s2">(</span><span class="s1">DcMotor</span><span class="s2">.</span><span class="s1">RunMode</span><span class="s2">.</span><span class="s1">RUN_USING_ENCODER</span><span class="s2">);</span>
+        <span class="s1">leftBackDrive</span><span class="s2">.</span><span class="s1">setMode</span><span class="s2">(</span><span class="s1">DcMotor</span><span class="s2">.</span><span class="s1">RunMode</span><span class="s2">.</span><span class="s1">RUN_USING_ENCODER</span><span class="s2">);</span>
+        <span class="s1">rightFrontDrive</span><span class="s2">.</span><span class="s1">setMode</span><span class="s2">(</span><span class="s1">DcMotor</span><span class="s2">.</span><span class="s1">RunMode</span><span class="s2">.</span><span class="s1">RUN_USING_ENCODER</span><span class="s2">);</span>
+        <span class="s1">rightBackDrive</span><span class="s2">.</span><span class="s1">setMode</span><span class="s2">(</span><span class="s1">DcMotor</span><span class="s2">.</span><span class="s1">RunMode</span><span class="s2">.</span><span class="s1">RUN_USING_ENCODER</span><span class="s2">);</span>
+
+    <span class="s2">}</span>
+
+    <span class="s3">//autonomous methods</span>
+    <span class="s0">public void </span><span class="s1">driveForwardAuto</span><span class="s2">(</span><span class="s0">int </span><span class="s1">target</span><span class="s2">) {</span>
+        <span class="s1">resetEncoders</span><span class="s2">();</span>
+
+        <span class="s3">// Calculate the target encoder clicks</span>
+        <span class="s0">int </span><span class="s1">targetClicks </span><span class="s2">= (</span><span class="s0">int</span><span class="s2">) (</span><span class="s1">target </span><span class="s2">* </span><span class="s5">42.1</span><span class="s2">);</span>
+
+        <span class="s3">// Initialize power</span>
+        <span class="s0">double </span><span class="s1">basePower </span><span class="s2">= </span><span class="s5">0.2</span><span class="s2">;</span>
+
+        <span class="s0">while </span><span class="s2">(</span><span class="s1">absAverageMotorEncoders</span><span class="s2">() &lt; </span><span class="s1">targetClicks</span><span class="s2">) {</span>
+            <span class="s3">// Calculate the difference in encoder values</span>
+            <span class="s0">int </span><span class="s1">leftSidePosition </span><span class="s2">= (</span><span class="s1">leftFrontDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">() + </span><span class="s1">leftBackDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">()) / </span><span class="s5">2</span><span class="s2">;</span>
+            <span class="s0">int </span><span class="s1">rightSidePosition </span><span class="s2">= (</span><span class="s1">rightFrontDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">() + </span><span class="s1">rightBackDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">()) / </span><span class="s5">2</span><span class="s2">;</span>
+            <span class="s0">int </span><span class="s1">error </span><span class="s2">= </span><span class="s1">leftSidePosition </span><span class="s2">- </span><span class="s1">rightSidePosition</span><span class="s2">;</span>
+
+            <span class="s3">// Correction factor</span>
+            <span class="s0">double </span><span class="s1">correction </span><span class="s2">= </span><span class="s1">error </span><span class="s2">* </span><span class="s5">0.001</span><span class="s2">; </span><span class="s3">// Tuning parameter (adjust for sensitivity)</span>
+
+            <span class="s3">// Adjust motor powers</span>
+            <span class="s0">double </span><span class="s1">leftPower </span><span class="s2">= </span><span class="s1">basePower </span><span class="s2">- </span><span class="s1">correction</span><span class="s2">;</span>
+            <span class="s0">double </span><span class="s1">rightPower </span><span class="s2">= </span><span class="s1">basePower </span><span class="s2">+ </span><span class="s1">correction</span><span class="s2">;</span>
+
+            <span class="s3">// Apply adjusted powers</span>
+            <span class="s1">leftFrontDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">leftPower</span><span class="s2">);</span>
+            <span class="s1">leftBackDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">leftPower</span><span class="s2">);</span>
+            <span class="s1">rightFrontDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">rightPower</span><span class="s2">);</span>
+            <span class="s1">rightBackDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">rightPower</span><span class="s2">);</span>
+
+            <span class="s3">//</span>
+            <span class="s3">// Add telemetry updates</span>
+            <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">addData</span><span class="s2">(</span><span class="s4">&quot;Target Clicks&quot;</span><span class="s2">, </span><span class="s1">targetClicks</span><span class="s2">);</span>
+            <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">addData</span><span class="s2">(</span><span class="s4">&quot;Average Encoder&quot;</span><span class="s2">, </span><span class="s1">averageMotorEncoders</span><span class="s2">());</span>
+            <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">addData</span><span class="s2">(</span><span class="s4">&quot;Left Side Encoder&quot;</span><span class="s2">, </span><span class="s1">leftSidePosition</span><span class="s2">);</span>
+            <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">addData</span><span class="s2">(</span><span class="s4">&quot;Right Side Encoder&quot;</span><span class="s2">, </span><span class="s1">rightSidePosition</span><span class="s2">);</span>
+            <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">addData</span><span class="s2">(</span><span class="s4">&quot;Error&quot;</span><span class="s2">, </span><span class="s1">error</span><span class="s2">);</span>
+            <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">update</span><span class="s2">();</span>
+        <span class="s2">}</span>
+        <span class="s1">allStop</span><span class="s2">();</span>
+    <span class="s2">}</span>
+    <span class="s0">public void </span><span class="s1">driveBackwardAuto</span><span class="s2">(</span><span class="s0">int </span><span class="s1">target</span><span class="s2">) {</span>
+        <span class="s3">// Calculate the target encoder clicks</span>
+        <span class="s1">resetEncoders</span><span class="s2">();</span>
+        <span class="s0">int </span><span class="s1">targetClicks </span><span class="s2">= (</span><span class="s0">int</span><span class="s2">) (</span><span class="s1">target </span><span class="s2">* </span><span class="s5">42.1</span><span class="s2">);</span>
+
+        <span class="s0">while </span><span class="s2">(</span><span class="s1">Math</span><span class="s2">.</span><span class="s1">abs</span><span class="s2">(</span><span class="s1">averageMotorEncoders</span><span class="s2">()) &lt; </span><span class="s1">targetClicks</span><span class="s2">) {</span>
+            <span class="s3">// Calculate encoder positions for left and right sides</span>
+            <span class="s0">int </span><span class="s1">leftSidePosition </span><span class="s2">= (</span><span class="s1">leftFrontDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">() + </span><span class="s1">leftBackDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">()) / </span><span class="s5">2</span><span class="s2">;</span>
+            <span class="s0">int </span><span class="s1">rightSidePosition </span><span class="s2">= (</span><span class="s1">rightFrontDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">() + </span><span class="s1">rightBackDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">()) / </span><span class="s5">2</span><span class="s2">;</span>
+            <span class="s0">int </span><span class="s1">error </span><span class="s2">= </span><span class="s1">leftSidePosition </span><span class="s2">- </span><span class="s1">rightSidePosition</span><span class="s2">;</span>
+
+            <span class="s3">// Correction factor (tuning parameter may require adjustment)</span>
+            <span class="s0">double </span><span class="s1">correction </span><span class="s2">= </span><span class="s1">error </span><span class="s2">* </span><span class="s5">0.001</span><span class="s2">;</span>
+
+            <span class="s3">// Adjust motor powers for backward motion</span>
+            <span class="s0">double </span><span class="s1">leftPower </span><span class="s2">= -</span><span class="s5">0.2 </span><span class="s2">- </span><span class="s1">correction</span><span class="s2">; </span><span class="s3">// Negative power for backward</span>
+            <span class="s0">double </span><span class="s1">rightPower </span><span class="s2">= -</span><span class="s5">0.2 </span><span class="s2">+ </span><span class="s1">correction</span><span class="s2">;</span>
+
+            <span class="s3">// Apply adjusted powers</span>
+            <span class="s1">leftFrontDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">leftPower</span><span class="s2">);</span>
+            <span class="s1">leftBackDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">leftPower</span><span class="s2">);</span>
+            <span class="s1">rightFrontDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">rightPower</span><span class="s2">);</span>
+            <span class="s1">rightBackDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">rightPower</span><span class="s2">);</span>
+
+            <span class="s3">// Add telemetry for monitoring</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">telemetry </span><span class="s2">!= </span><span class="s0">null</span><span class="s2">) {</span>
+                <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">addData</span><span class="s2">(</span><span class="s4">&quot;Target Clicks&quot;</span><span class="s2">, </span><span class="s1">targetClicks</span><span class="s2">);</span>
+                <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">addData</span><span class="s2">(</span><span class="s4">&quot;Average Encoder&quot;</span><span class="s2">, </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">abs</span><span class="s2">(</span><span class="s1">averageMotorEncoders</span><span class="s2">()));</span>
+                <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">addData</span><span class="s2">(</span><span class="s4">&quot;Left Encoder&quot;</span><span class="s2">, </span><span class="s1">leftSidePosition</span><span class="s2">);</span>
+                <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">addData</span><span class="s2">(</span><span class="s4">&quot;Right Encoder&quot;</span><span class="s2">, </span><span class="s1">rightSidePosition</span><span class="s2">);</span>
+                <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">addData</span><span class="s2">(</span><span class="s4">&quot;Error&quot;</span><span class="s2">, </span><span class="s1">error</span><span class="s2">);</span>
+                <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">update</span><span class="s2">();</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+
+        <span class="s3">// Stop the robot</span>
+       <span class="s1">allStop</span><span class="s2">();</span>
+    <span class="s2">}</span>
+    <span class="s0">public void </span><span class="s1">strafeRightAuto</span><span class="s2">(</span><span class="s0">int </span><span class="s1">target</span><span class="s2">) {</span>
+
+        <span class="s3">//reset encoders</span>
+        <span class="s1">resetEncoders</span><span class="s2">();</span>
+        <span class="s3">// Calculate the target encoder clicks</span>
+        <span class="s3">//int targetClicks = (int) (target * 42.1);</span>
+        <span class="s0">int </span><span class="s1">targetClicks </span><span class="s2">= </span><span class="s1">target</span><span class="s2">;</span>
+
+        <span class="s0">while </span><span class="s2">(</span><span class="s1">Math</span><span class="s2">.</span><span class="s1">abs</span><span class="s2">(</span><span class="s1">averageMotorEncoders</span><span class="s2">()) &lt; </span><span class="s1">targetClicks</span><span class="s2">) {</span>
+            <span class="s3">// Calculate encoder positions for left and right sides</span>
+            <span class="s0">int </span><span class="s1">leftSidePosition </span><span class="s2">= (</span><span class="s1">leftFrontDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">() + </span><span class="s1">leftBackDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">()) / </span><span class="s5">2</span><span class="s2">;</span>
+            <span class="s0">int </span><span class="s1">rightSidePosition </span><span class="s2">= (</span><span class="s1">rightFrontDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">() + </span><span class="s1">rightBackDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">()) / </span><span class="s5">2</span><span class="s2">;</span>
+            <span class="s0">int </span><span class="s1">error </span><span class="s2">= </span><span class="s1">leftSidePosition </span><span class="s2">- </span><span class="s1">rightSidePosition</span><span class="s2">;</span>
+
+            <span class="s3">// Correction factor (adjust as needed for strafing)</span>
+            <span class="s0">double </span><span class="s1">correction </span><span class="s2">= </span><span class="s1">error </span><span class="s2">* </span><span class="s5">0.001</span><span class="s2">;</span>
+
+            <span class="s3">// Adjust motor powers for strafing right</span>
+            <span class="s3">// Mecanum wheel pattern for strafing</span>
+            <span class="s0">double </span><span class="s1">leftFrontPower </span><span class="s2">= </span><span class="s5">0.2 </span><span class="s2">- </span><span class="s1">correction</span><span class="s2">;</span>
+            <span class="s0">double </span><span class="s1">leftBackPower </span><span class="s2">= -</span><span class="s5">0.2 </span><span class="s2">- </span><span class="s1">correction</span><span class="s2">;</span>
+            <span class="s0">double </span><span class="s1">rightFrontPower </span><span class="s2">= -</span><span class="s5">0.2 </span><span class="s2">+ </span><span class="s1">correction</span><span class="s2">;</span>
+            <span class="s0">double </span><span class="s1">rightBackPower </span><span class="s2">= </span><span class="s5">0.2 </span><span class="s2">+ </span><span class="s1">correction</span><span class="s2">;</span>
+
+            <span class="s3">// Apply motor powers</span>
+            <span class="s1">leftFrontDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">leftFrontPower</span><span class="s2">);</span>
+            <span class="s1">leftBackDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">leftBackPower</span><span class="s2">);</span>
+            <span class="s1">rightFrontDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">rightFrontPower</span><span class="s2">);</span>
+            <span class="s1">rightBackDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">rightBackPower</span><span class="s2">);</span>
+
+            <span class="s3">// Add telemetry for monitoring</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">telemetry </span><span class="s2">!= </span><span class="s0">null</span><span class="s2">) {</span>
+                <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">addData</span><span class="s2">(</span><span class="s4">&quot;Target Clicks&quot;</span><span class="s2">, </span><span class="s1">targetClicks</span><span class="s2">);</span>
+                <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">addData</span><span class="s2">(</span><span class="s4">&quot;Average Encoder&quot;</span><span class="s2">, </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">abs</span><span class="s2">(</span><span class="s1">averageMotorEncoders</span><span class="s2">()));</span>
+                <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">addData</span><span class="s2">(</span><span class="s4">&quot;Left Encoder&quot;</span><span class="s2">, </span><span class="s1">leftSidePosition</span><span class="s2">);</span>
+                <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">addData</span><span class="s2">(</span><span class="s4">&quot;Right Encoder&quot;</span><span class="s2">, </span><span class="s1">rightSidePosition</span><span class="s2">);</span>
+                <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">addData</span><span class="s2">(</span><span class="s4">&quot;Error&quot;</span><span class="s2">, </span><span class="s1">error</span><span class="s2">);</span>
+                <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">update</span><span class="s2">();</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+
+        <span class="s3">// Stop the robot</span>
+        <span class="s1">allStop</span><span class="s2">();</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">strafeLeftAuto</span><span class="s2">(</span><span class="s0">int </span><span class="s1">target</span><span class="s2">) {</span>
+        <span class="s3">//reset encoders</span>
+        <span class="s1">resetEncoders</span><span class="s2">();</span>
+
+        <span class="s3">// Calculate the target encoder clicks</span>
+        <span class="s0">int </span><span class="s1">targetClicks </span><span class="s2">= (</span><span class="s0">int</span><span class="s2">) (</span><span class="s1">target</span><span class="s2">*(</span><span class="s5">300</span><span class="s2">/</span><span class="s5">6.5</span><span class="s2">));</span>
+
+        <span class="s3">// Reset encoders to start from zero</span>
+        <span class="s1">resetEncoders</span><span class="s2">();</span>
+
+        <span class="s0">while </span><span class="s2">(</span><span class="s1">absAverageMotorEncoders</span><span class="s2">() &lt; </span><span class="s1">targetClicks</span><span class="s2">) {</span>
+            <span class="s3">// Calculate encoder positions for left and right sides</span>
+            <span class="s0">int </span><span class="s1">leftSidePosition </span><span class="s2">= (</span><span class="s1">leftFrontDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">() + </span><span class="s1">leftBackDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">()) / </span><span class="s5">2</span><span class="s2">;</span>
+            <span class="s0">int </span><span class="s1">rightSidePosition </span><span class="s2">= (</span><span class="s1">rightFrontDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">() + </span><span class="s1">rightBackDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">()) / </span><span class="s5">2</span><span class="s2">;</span>
+            <span class="s0">int </span><span class="s1">error </span><span class="s2">= </span><span class="s1">leftSidePosition </span><span class="s2">- </span><span class="s1">rightSidePosition</span><span class="s2">;</span>
+
+            <span class="s3">// Correction factor (adjust as needed for strafing)</span>
+            <span class="s0">double </span><span class="s1">correction </span><span class="s2">= </span><span class="s1">error </span><span class="s2">* </span><span class="s5">0.001</span><span class="s2">;</span>
+
+            <span class="s3">// Mecanum wheel power pattern for strafing left</span>
+            <span class="s0">double </span><span class="s1">leftFrontPower </span><span class="s2">= -</span><span class="s5">0.2 </span><span class="s2">- </span><span class="s1">correction</span><span class="s2">;</span>
+            <span class="s0">double </span><span class="s1">leftBackPower </span><span class="s2">= </span><span class="s5">0.2 </span><span class="s2">- </span><span class="s1">correction</span><span class="s2">;</span>
+            <span class="s0">double </span><span class="s1">rightFrontPower </span><span class="s2">= </span><span class="s5">0.2 </span><span class="s2">+ </span><span class="s1">correction</span><span class="s2">;</span>
+            <span class="s0">double </span><span class="s1">rightBackPower </span><span class="s2">= -</span><span class="s5">0.2 </span><span class="s2">+ </span><span class="s1">correction</span><span class="s2">;</span>
+
+            <span class="s3">// Apply motor powers</span>
+            <span class="s1">leftFrontDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">leftFrontPower</span><span class="s2">);</span>
+            <span class="s1">leftBackDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">leftBackPower</span><span class="s2">);</span>
+            <span class="s1">rightFrontDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">rightFrontPower</span><span class="s2">);</span>
+            <span class="s1">rightBackDrive</span><span class="s2">.</span><span class="s1">setPower</span><span class="s2">(</span><span class="s1">rightBackPower</span><span class="s2">);</span>
+
+            <span class="s3">// Add telemetry for debugging</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">telemetry </span><span class="s2">!= </span><span class="s0">null</span><span class="s2">) {</span>
+                <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">addData</span><span class="s2">(</span><span class="s4">&quot;Target Clicks&quot;</span><span class="s2">, </span><span class="s1">targetClicks</span><span class="s2">);</span>
+                <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">addData</span><span class="s2">(</span><span class="s4">&quot;Average Encoder&quot;</span><span class="s2">, </span><span class="s1">absAverageMotorEncoders</span><span class="s2">());</span>
+                <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">addData</span><span class="s2">(</span><span class="s4">&quot;Left Encoder&quot;</span><span class="s2">, </span><span class="s1">leftSidePosition</span><span class="s2">);</span>
+                <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">addData</span><span class="s2">(</span><span class="s4">&quot;Right Encoder&quot;</span><span class="s2">, </span><span class="s1">rightSidePosition</span><span class="s2">);</span>
+                <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">addData</span><span class="s2">(</span><span class="s4">&quot;Error&quot;</span><span class="s2">, </span><span class="s1">error</span><span class="s2">);</span>
+                <span class="s1">telemetry</span><span class="s2">.</span><span class="s1">update</span><span class="s2">();</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+
+        <span class="s3">// Stop the robot</span>
+        <span class="s1">allStop</span><span class="s2">();</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/* 
+    public void driveForwardAuto(int target){ 
+        resetEncoders(); 
+        // Calculate the target encoder clicks 
+        int targetClicks = (int) (target * 42.1); 
+        while(averageMotorEncoders()&lt;targetClicks){ 
+            driveForward(.2); 
+        } 
+ 
+    } 
+    public void driveBackwardAuto(int target) { 
+ 
+       resetEncoders(); 
+        // Calculate the target encoder clicks 
+        int targetClicks = (int) (target * 42.1); 
+ 
+        // While loop to move backward until the target is reached 
+        while (Math.abs(averageMotorEncoders()) &lt; targetClicks) { 
+            driveBackward(0.2); // Negative power for backward motion 
+        } 
+    } 
+    */</span>
+
+
+    <span class="s0">public int </span><span class="s1">averageMotorEncoders</span><span class="s2">() {</span>
+        <span class="s0">int </span><span class="s1">leftFrontPosition </span><span class="s2">= </span><span class="s1">leftFrontDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">();</span>
+        <span class="s0">int </span><span class="s1">leftBackPosition </span><span class="s2">= </span><span class="s1">leftBackDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">();</span>
+        <span class="s0">int </span><span class="s1">rightFrontPosition </span><span class="s2">= </span><span class="s1">rightFrontDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">();</span>
+        <span class="s0">int </span><span class="s1">rightBackPosition </span><span class="s2">= </span><span class="s1">rightBackDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">();</span>
+        <span class="s0">int </span><span class="s1">averagePosition </span><span class="s2">= (</span><span class="s1">leftFrontPosition </span><span class="s2">+ </span><span class="s1">leftBackPosition </span><span class="s2">+ </span><span class="s1">rightFrontPosition </span><span class="s2">+ </span><span class="s1">rightBackPosition</span><span class="s2">) / </span><span class="s5">4</span><span class="s2">;</span>
+        <span class="s0">return </span><span class="s1">averagePosition</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public int </span><span class="s1">absAverageMotorEncoders</span><span class="s2">() {</span>
+        <span class="s0">int </span><span class="s1">leftFrontPosition </span><span class="s2">= </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">abs</span><span class="s2">(</span><span class="s1">leftFrontDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">());</span>
+        <span class="s0">int </span><span class="s1">leftBackPosition </span><span class="s2">= </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">abs</span><span class="s2">(</span><span class="s1">leftBackDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">());</span>
+        <span class="s0">int </span><span class="s1">rightFrontPosition </span><span class="s2">= </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">abs</span><span class="s2">(</span><span class="s1">rightFrontDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">());</span>
+        <span class="s0">int </span><span class="s1">rightBackPosition </span><span class="s2">= </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">abs</span><span class="s2">(</span><span class="s1">rightBackDrive</span><span class="s2">.</span><span class="s1">getCurrentPosition</span><span class="s2">());</span>
+        <span class="s0">int </span><span class="s1">averagePosition </span><span class="s2">= (</span><span class="s1">leftFrontPosition </span><span class="s2">+ </span><span class="s1">leftBackPosition </span><span class="s2">+ </span><span class="s1">rightFrontPosition </span><span class="s2">+ </span><span class="s1">rightBackPosition</span><span class="s2">) / </span><span class="s5">4</span><span class="s2">;</span>
+        <span class="s0">return </span><span class="s1">averagePosition</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

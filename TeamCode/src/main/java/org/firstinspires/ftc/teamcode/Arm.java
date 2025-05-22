@@ -24,7 +24,7 @@ public class Arm {
     final double ARM_SCORE_SAMPLE_IN_LOW   = 160 * ARM_TICKS_PER_DEGREE;
     final double ARM_ATTACH_HANGING_HOOK   = 120 * ARM_TICKS_PER_DEGREE;
     final double ARM_WINCH_ROBOT           = 15  * ARM_TICKS_PER_DEGREE;
-      private static final double INCREMENT = 10; // Amount to move per joystick input
+      private static final double INCREMENT = 5; // Amount to move per joystick input
     HardwareMap hwMap = null;
     final double FUDGE_FACTOR = 15 * ARM_TICKS_PER_DEGREE;
 
@@ -40,7 +40,8 @@ public class Arm {
         armMotor   = hwMap.get(DcMotor.class, "arm"); //the arm motor
         armMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        /*This sets the maximum current that the control hub will apply to the arm before throwing a flag */
+        /*This sets the maximum current that the
+        control hub will apply to the arm before throwing a flag */
         ((DcMotorEx) armMotor).setCurrentAlert(5,CurrentUnit.AMPS);
         armMotor.setTargetPosition(0);
         armMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
@@ -48,6 +49,7 @@ public class Arm {
     }
 
     public void armCollect(){
+
         armPosition = (int) ARM_COLLECT;
         armRun(armPosition);
     }
@@ -76,10 +78,12 @@ public class Arm {
         ((DcMotorEx) armMotor).setVelocity(2100);
         armMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
     }
+
+
     public void manArm(double joystickValue) {
-        if (joystickValue > 0) { // Move arm forward
+        if (joystickValue < 0) { // Move arm forward
             armPosition += (int)(INCREMENT);
-        } else if (joystickValue < 0) {
+        } else if (joystickValue > 0) {
             // Move arm backward
             armPosition -= (int) (INCREMENT);
         }
@@ -87,4 +91,7 @@ public class Arm {
         armPosition = (int)(Math.max(0, Math.min(ARM_COLLECT, armPosition)));
         armRun(armPosition);
     }
+
+
+
 }

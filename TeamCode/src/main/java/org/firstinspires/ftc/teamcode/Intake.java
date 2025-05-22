@@ -5,7 +5,8 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Intake {
     public CRServo  intake      = null; //the active intake servo
-    /* Variables to store the speed the intake servo should be set at to intake, and deposit game elements. */
+    /* Variables to store the speed the intake servo should be set at to intake,
+     and deposit game elements. */
     final double INTAKE_COLLECT    = -1.0;
     final double INTAKE_OFF        =  0.0;
     final double INTAKE_DEPOSIT    =  0.5;
@@ -29,12 +30,5 @@ public class Intake {
     public void Deposit(){
         intake.setPower(0.5);
     }
-
-
-
-
-
-
-
 
 }

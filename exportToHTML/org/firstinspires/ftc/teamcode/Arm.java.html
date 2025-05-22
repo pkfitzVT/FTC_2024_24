@@ -1,0 +1,119 @@
+<html>
+<head>
+<title>Arm.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+.s4 { color: #2aacb8;}
+.s5 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Arm.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">org</span><span class="s2">.</span><span class="s1">firstinspires</span><span class="s2">.</span><span class="s1">ftc</span><span class="s2">.</span><span class="s1">teamcode</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">qualcomm</span><span class="s2">.</span><span class="s1">robotcore</span><span class="s2">.</span><span class="s1">hardware</span><span class="s2">.</span><span class="s1">DcMotor</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">qualcomm</span><span class="s2">.</span><span class="s1">robotcore</span><span class="s2">.</span><span class="s1">hardware</span><span class="s2">.</span><span class="s1">DcMotorEx</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">qualcomm</span><span class="s2">.</span><span class="s1">robotcore</span><span class="s2">.</span><span class="s1">hardware</span><span class="s2">.</span><span class="s1">HardwareMap</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">firstinspires</span><span class="s2">.</span><span class="s1">ftc</span><span class="s2">.</span><span class="s1">robotcore</span><span class="s2">.</span><span class="s1">external</span><span class="s2">.</span><span class="s1">navigation</span><span class="s2">.</span><span class="s1">CurrentUnit</span><span class="s2">;</span>
+
+
+<span class="s0">public class </span><span class="s1">Arm </span><span class="s2">{</span>
+    <span class="s0">public </span><span class="s1">DcMotor  armMotor    </span><span class="s2">= </span><span class="s0">null</span><span class="s2">; </span><span class="s3">//the arm motor</span>
+
+    <span class="s0">final double </span><span class="s1">ARM_TICKS_PER_DEGREE </span><span class="s2">=</span>
+            <span class="s4">28 </span><span class="s3">// number of encoder ticks per rotation of the bare motor</span>
+                    <span class="s2">* </span><span class="s4">250047.0 </span><span class="s2">/ </span><span class="s4">4913.0 </span><span class="s3">// This is the exact gear ratio of the 50.9:1 Yellow Jacket gearbox</span>
+                    <span class="s2">* </span><span class="s4">100.0 </span><span class="s2">/ </span><span class="s4">20.0 </span><span class="s3">// This is the external gear reduction, a 20T pinion gear that drives a 100T hub-mount gear</span>
+                    <span class="s2">* </span><span class="s4">1</span><span class="s2">/</span><span class="s4">360.0</span><span class="s2">; </span><span class="s3">// we want ticks per degree, not per rotation</span>
+
+    <span class="s0">final double </span><span class="s1">ARM_COLLAPSED_INTO_ROBOT  </span><span class="s2">= </span><span class="s4">0</span><span class="s2">;</span>
+    <span class="s0">final double </span><span class="s1">ARM_COLLECT               </span><span class="s2">= </span><span class="s4">260 </span><span class="s2">* </span><span class="s1">ARM_TICKS_PER_DEGREE</span><span class="s2">;</span>
+    <span class="s3">//255 was too little</span>
+    <span class="s3">//Initial value</span>
+    <span class="s3">//final double ARM_COLLECT               = 250 * ARM_TICKS_PER_DEGREE;</span>
+    <span class="s0">final double </span><span class="s1">ARM_CLEAR_BARRIER         </span><span class="s2">= </span><span class="s4">230 </span><span class="s2">* </span><span class="s1">ARM_TICKS_PER_DEGREE</span><span class="s2">;</span>
+    <span class="s0">final double </span><span class="s1">ARM_SCORE_SPECIMEN        </span><span class="s2">= </span><span class="s4">160 </span><span class="s2">* </span><span class="s1">ARM_TICKS_PER_DEGREE</span><span class="s2">;</span>
+    <span class="s0">final double </span><span class="s1">ARM_SCORE_SAMPLE_IN_LOW   </span><span class="s2">= </span><span class="s4">160 </span><span class="s2">* </span><span class="s1">ARM_TICKS_PER_DEGREE</span><span class="s2">;</span>
+    <span class="s0">final double </span><span class="s1">ARM_ATTACH_HANGING_HOOK   </span><span class="s2">= </span><span class="s4">120 </span><span class="s2">* </span><span class="s1">ARM_TICKS_PER_DEGREE</span><span class="s2">;</span>
+    <span class="s0">final double </span><span class="s1">ARM_WINCH_ROBOT           </span><span class="s2">= </span><span class="s4">15  </span><span class="s2">* </span><span class="s1">ARM_TICKS_PER_DEGREE</span><span class="s2">;</span>
+      <span class="s0">private static final double </span><span class="s1">INCREMENT </span><span class="s2">= </span><span class="s4">5</span><span class="s2">; </span><span class="s3">// Amount to move per joystick input</span>
+    <span class="s1">HardwareMap hwMap </span><span class="s2">= </span><span class="s0">null</span><span class="s2">;</span>
+    <span class="s0">final double </span><span class="s1">FUDGE_FACTOR </span><span class="s2">= </span><span class="s4">15 </span><span class="s2">* </span><span class="s1">ARM_TICKS_PER_DEGREE</span><span class="s2">;</span>
+
+    <span class="s3">/* Variables that are used to set the arm to a specific position */</span>
+    <span class="s0">int </span><span class="s1">armPosition </span><span class="s2">= (</span><span class="s0">int</span><span class="s2">) </span><span class="s1">ARM_COLLAPSED_INTO_ROBOT</span><span class="s2">;</span>
+    <span class="s0">double </span><span class="s1">armPositionFudgeFactor</span><span class="s2">;</span>
+
+   <span class="s0">public </span><span class="s1">Arm</span><span class="s2">(){</span>
+   <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">init</span><span class="s2">(</span><span class="s1">HardwareMap ahwMap</span><span class="s2">) {</span>
+        <span class="s1">hwMap </span><span class="s2">= </span><span class="s1">ahwMap</span><span class="s2">;</span>
+        <span class="s1">armMotor   </span><span class="s2">= </span><span class="s1">hwMap</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s1">DcMotor</span><span class="s2">.</span><span class="s0">class</span><span class="s2">, </span><span class="s5">&quot;arm&quot;</span><span class="s2">); </span><span class="s3">//the arm motor</span>
+        <span class="s1">armMotor</span><span class="s2">.</span><span class="s1">setZeroPowerBehavior</span><span class="s2">(</span><span class="s1">DcMotor</span><span class="s2">.</span><span class="s1">ZeroPowerBehavior</span><span class="s2">.</span><span class="s1">BRAKE</span><span class="s2">);</span>
+
+        <span class="s3">/*This sets the maximum current that the 
+        control hub will apply to the arm before throwing a flag */</span>
+        <span class="s2">((</span><span class="s1">DcMotorEx</span><span class="s2">) </span><span class="s1">armMotor</span><span class="s2">).</span><span class="s1">setCurrentAlert</span><span class="s2">(</span><span class="s4">5</span><span class="s2">,</span><span class="s1">CurrentUnit</span><span class="s2">.</span><span class="s1">AMPS</span><span class="s2">);</span>
+        <span class="s1">armMotor</span><span class="s2">.</span><span class="s1">setTargetPosition</span><span class="s2">(</span><span class="s4">0</span><span class="s2">);</span>
+        <span class="s1">armMotor</span><span class="s2">.</span><span class="s1">setMode</span><span class="s2">(</span><span class="s1">DcMotor</span><span class="s2">.</span><span class="s1">RunMode</span><span class="s2">.</span><span class="s1">RUN_TO_POSITION</span><span class="s2">);</span>
+        <span class="s1">armMotor</span><span class="s2">.</span><span class="s1">setMode</span><span class="s2">(</span><span class="s1">DcMotor</span><span class="s2">.</span><span class="s1">RunMode</span><span class="s2">.</span><span class="s1">STOP_AND_RESET_ENCODER</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">armCollect</span><span class="s2">(){</span>
+
+        <span class="s1">armPosition </span><span class="s2">= (</span><span class="s0">int</span><span class="s2">) </span><span class="s1">ARM_COLLECT</span><span class="s2">;</span>
+        <span class="s1">armRun</span><span class="s2">(</span><span class="s1">armPosition</span><span class="s2">);</span>
+    <span class="s2">}</span>
+    <span class="s0">public void </span><span class="s1">armClearBarrier</span><span class="s2">(){</span>
+        <span class="s1">armPosition </span><span class="s2">= (</span><span class="s0">int</span><span class="s2">) </span><span class="s1">ARM_CLEAR_BARRIER</span><span class="s2">;</span>
+        <span class="s1">armRun</span><span class="s2">(</span><span class="s1">armPosition</span><span class="s2">);</span>
+    <span class="s2">}</span>
+    <span class="s0">public void </span><span class="s1">armScoreSpecimen</span><span class="s2">(){</span>
+       <span class="s1">armPosition </span><span class="s2">= (</span><span class="s0">int</span><span class="s2">) </span><span class="s1">ARM_SCORE_SPECIMEN</span><span class="s2">;</span>
+       <span class="s1">armRun</span><span class="s2">(</span><span class="s1">armPosition</span><span class="s2">);</span>
+    <span class="s2">}</span>
+    <span class="s0">public void </span><span class="s1">armScoreSampleInLow</span><span class="s2">(){</span>
+        <span class="s1">armPosition </span><span class="s2">= (</span><span class="s0">int</span><span class="s2">) </span><span class="s1">ARM_SCORE_SAMPLE_IN_LOW</span><span class="s2">;</span>
+        <span class="s1">armRun</span><span class="s2">(</span><span class="s1">armPosition</span><span class="s2">);</span>
+    <span class="s2">}</span>
+    <span class="s0">public void </span><span class="s1">armAttachHangingHook</span><span class="s2">(){</span>
+        <span class="s1">armPosition </span><span class="s2">= (</span><span class="s0">int</span><span class="s2">) </span><span class="s1">ARM_ATTACH_HANGING_HOOK</span><span class="s2">;</span>
+        <span class="s1">armRun</span><span class="s2">(</span><span class="s1">armPosition</span><span class="s2">);</span>
+    <span class="s2">}</span>
+    <span class="s0">public void </span><span class="s1">armWinchRobot</span><span class="s2">(){</span>
+        <span class="s1">armPosition </span><span class="s2">= (</span><span class="s0">int</span><span class="s2">) </span><span class="s1">ARM_WINCH_ROBOT</span><span class="s2">;</span>
+        <span class="s1">armRun</span><span class="s2">(</span><span class="s1">armPosition</span><span class="s2">);</span>
+    <span class="s2">}</span>
+    <span class="s0">public void </span><span class="s1">armRun</span><span class="s2">(</span><span class="s0">int </span><span class="s1">Target</span><span class="s2">){</span>
+        <span class="s1">armMotor</span><span class="s2">.</span><span class="s1">setTargetPosition</span><span class="s2">(</span><span class="s1">Target</span><span class="s2">);</span>
+        <span class="s2">((</span><span class="s1">DcMotorEx</span><span class="s2">) </span><span class="s1">armMotor</span><span class="s2">).</span><span class="s1">setVelocity</span><span class="s2">(</span><span class="s4">2100</span><span class="s2">);</span>
+        <span class="s1">armMotor</span><span class="s2">.</span><span class="s1">setMode</span><span class="s2">(</span><span class="s1">DcMotor</span><span class="s2">.</span><span class="s1">RunMode</span><span class="s2">.</span><span class="s1">RUN_TO_POSITION</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+
+    <span class="s0">public void </span><span class="s1">manArm</span><span class="s2">(</span><span class="s0">double </span><span class="s1">joystickValue</span><span class="s2">) {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">joystickValue </span><span class="s2">&lt; </span><span class="s4">0</span><span class="s2">) { </span><span class="s3">// Move arm forward</span>
+            <span class="s1">armPosition </span><span class="s2">+= (</span><span class="s0">int</span><span class="s2">)(</span><span class="s1">INCREMENT</span><span class="s2">);</span>
+        <span class="s2">} </span><span class="s0">else if </span><span class="s2">(</span><span class="s1">joystickValue </span><span class="s2">&gt; </span><span class="s4">0</span><span class="s2">) {</span>
+            <span class="s3">// Move arm backward</span>
+            <span class="s1">armPosition </span><span class="s2">-= (</span><span class="s0">int</span><span class="s2">) (</span><span class="s1">INCREMENT</span><span class="s2">);</span>
+        <span class="s2">}</span>
+        <span class="s3">//clamp</span>
+        <span class="s1">armPosition </span><span class="s2">= (</span><span class="s0">int</span><span class="s2">)(</span><span class="s1">Math</span><span class="s2">.</span><span class="s1">max</span><span class="s2">(</span><span class="s4">0</span><span class="s2">, </span><span class="s1">Math</span><span class="s2">.</span><span class="s1">min</span><span class="s2">(</span><span class="s1">ARM_COLLECT</span><span class="s2">, </span><span class="s1">armPosition</span><span class="s2">)));</span>
+        <span class="s1">armRun</span><span class="s2">(</span><span class="s1">armPosition</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+
+
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

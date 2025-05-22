@@ -9,10 +9,11 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 public class Wrist {
     public Servo    wrist       = null; //the wrist servo
-    /* Variables to store the positions that the wrist should be set to when folding in, or folding out. */
+    /* Variables to store the positions that the wrist should be set
+    to when folding in, or folding out. */
     final double WRIST_FOLDED_IN   = 0.25;
     final double WRIST_FOLDED_OUT  = 0.60;
-    final double WRIST_FOLDED_RIGHT  = 1.0;
+    final double WRIST_FOLDED_RIGHT  = 0.95;
     private double currentPosition;
     HardwareMap hwMap = null;
     // Constructor
